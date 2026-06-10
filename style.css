@@ -1,0 +1,163 @@
+:root {
+    --navy: #0D0D1A;
+    --blush: #FFB3C6;
+    --blush-deep: #E98AA8;
+    --gold: #FFD27D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--navy);
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 1.5rem;
+}
+
+.question {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: var(--blush);
+    line-height: 1.2;
+    margin-bottom: 3rem;
+    text-shadow: 0 0 40px rgba(255, 179, 198, 0.25);
+}
+
+/* ---------- Buttons ---------- */
+
+.actions {
+    display: flex;
+    gap: 1.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 0.9rem 2.6rem;
+    min-width: 130px;
+    min-height: 48px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--blush), var(--blush-deep));
+    color: #3A1024;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease, opacity 0.5s ease, visibility 0.5s;
+}
+
+.btn:hover {
+    box-shadow: 0 0 24px rgba(255, 210, 125, 0.55), 0 0 60px rgba(255, 210, 125, 0.25);
+    transform: translateY(-2px) scale(1.04);
+}
+
+.btn:active {
+    transform: scale(0.93);
+}
+
+/* No button switches to fixed positioning the first time it escapes */
+#noBtn.escaped {
+    position: fixed;
+    z-index: 50;
+}
+
+#noBtn.bounce {
+    animation: bounce 0.35s ease;
+}
+
+@keyframes bounce {
+    0%   { transform: scale(0.8); }
+    55%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+/* Both buttons hide after Yes is clicked */
+.celebrated .btn {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* ---------- Floating hearts background ---------- */
+
+.hearts-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-heart {
+    position: absolute;
+    bottom: -70px;
+    color: #FF6B95;
+    animation: float-up linear infinite;
+    user-select: none;
+    will-change: transform;
+}
+
+@keyframes float-up {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-115vh); }
+}
+
+/* ---------- Heart burst celebration ---------- */
+
+.burst-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.burst-heart {
+    position: absolute;
+    opacity: 0;
+    animation: burst 2.4s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes burst {
+    0% {
+        transform: translate(0, 0) scale(0.4);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+    .question {
+        margin-bottom: 2.25rem;
+    }
+
+    .actions {
+        gap: 1rem;
+    }
+
+    .btn {
+        font-size: 1rem;
+        padding: 0.8rem 2rem;
+        min-width: 110px;
+    }
+}
