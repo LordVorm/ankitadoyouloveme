@@ -192,8 +192,53 @@
             pointer-events: none;
             transition: opacity 0.5s ease;
         }
+
+        @keyframes button-bounce {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
     </style>
     <script>
+        function getRandomPosition() {
+            const noBtn = document.querySelector('.no-btn');
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+
+            const randomX = Math.max(10, Math.random() * maxX);
+            const randomY = Math.max(10, Math.random() * maxY);
+
+            return { x: randomX, y: randomY };
+        }
+
+        function moveNoButton() {
+            const noBtn = document.querySelector('.no-btn');
+            const { x, y } = getRandomPosition();
+
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Add animation effect
+            noBtn.style.animation = 'none';
+            setTimeout(() => {
+                noBtn.style.animation = 'button-bounce 0.3s ease-out';
+            }, 10);
+        }
+
+        document.querySelector('.no-btn').addEventListener('mouseover', moveNoButton);
+
+        // For touch devices, move on click attempt (before click registers)
+        document.querySelector('.no-btn').addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
         function createConfetti() {
             const container = document.getElementById('celebrationContainer');
             const colors = ['#FFB3C6', '#FFD700', '#FFE4E1', '#F08080'];
@@ -231,7 +276,12 @@
             }
         }
 
-        createHearts();
+        function initialize() {
+            createHearts();
+            moveNoButton(); // Position it initially off-center
+        }
+
+        initialize();
     </script>
 </head>
 <body>
