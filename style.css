@@ -12,7 +12,7 @@
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Geist', sans-serif;
     background-color: var(--navy);
     height: 100vh;
     width: 100%;
@@ -30,7 +30,7 @@ body {
 }
 
 .question {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Geist', sans-serif;
     font-size: clamp(2rem, 6vw, 4rem);
     color: var(--blush);
     line-height: 1.2;
@@ -48,7 +48,7 @@ body {
 }
 
 .btn {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Geist', sans-serif;
     font-size: 1.1rem;
     font-weight: 500;
     padding: 0.9rem 2.6rem;
